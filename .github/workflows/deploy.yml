@@ -19,10 +19,10 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
-          source: "app.js,Dockerfile,docker-compose.yml"
+          source: "app.js,package.json,Dockerfile,docker-compose.yml"
           target: "/home/azureuser/my-project"
 
-      - name: Rebuild and Restart Docker Container
+      - name: Deploy with Docker Compose
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VM_HOST }}
@@ -30,7 +30,6 @@ jobs:
           key: ${{ secrets.VM_SSH_KEY }}
           script: |
             cd /home/azureuser/my-project
-            docker build -t my-node-app .
             docker stop web-container || true
             docker rm web-container || true
-            docker run -d -p 3000:3000 --name web-container my-node-app
+            docker compose up -d --build
