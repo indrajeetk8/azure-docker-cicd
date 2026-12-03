@@ -1,0 +1,7 @@
+{
+  "name": "azure-node-mongo-app",
+  "version": "1.0.0",
+  "main": "app.js",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }

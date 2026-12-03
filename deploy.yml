@@ -19,7 +19,7 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
-          source: "app.js,Dockerfile"
+          source: "app.js,Dockerfile,docker-compose.yml"
           target: "/home/azureuser/my-project"
 
       - name: Rebuild and Restart Docker Container

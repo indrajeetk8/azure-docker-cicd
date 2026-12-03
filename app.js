@@ -1,7 +1,22 @@
 
 const http = require('http');
+const {MongoClient  } = require('mongodb');
 
-const server = http.createServer((req, res) => {
+const mongourl = process.env.MONGO_URL || 'mongodb://mongo-db:27017;
+const client = new MongoClient(mongoUrl);
+
+const server = http.createServer(async (req, res) => {
+   try {
+    await client.connect();
+    const db = client.db('devops_lab');
+    const collection = db.collection('visits');
+
+
+   //har visit ko database mai save kareian 
+   await client.insertOne({ time: new Date() });
+   const count = await collection.countDocuments();
+
+
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
 
   res.end(`
@@ -114,5 +129,6 @@ const server = http.createServer((req, res) => {
 server.listen(3000, () => {
   console.log('Kafka literary experience running on port 3000');
 });
+
 
 
